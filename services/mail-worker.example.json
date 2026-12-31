@@ -1,0 +1,15 @@
+{
+  "InboxDirectory": "/absolute/company-approved/read-only-mail-staging",
+  "StateDirectory": "/absolute/private-local/mail-worker-state",
+  "PythonExecutable": "/absolute/procurement-search-assistant/backend/.venv/bin/python",
+  "BackendDirectory": "/absolute/procurement-search-assistant/backend",
+  "BusinessDatabase": "/absolute/existing-shared/procure.db",
+  "PollSeconds": 60,
+  "ImportTimeoutSeconds": 120,
+  "LeaseSeconds": 180,
+  "MaxAttempts": 5,
+  "MaxJobsPerCycle": 20,
+  "MaxPendingJobs": 1000,
+  "MaxPendingBytes": 268435456,
+  "MaxRetainedJobs": 10000
+}

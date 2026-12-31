@@ -1,0 +1,41 @@
+# Use with compose.yaml and BOTH env files. Never bind to 0.0.0.0.
+services:
+  api:
+    environment:
+      PROCUREMENT_AUTH_REQUIRED: "1"
+      PROCUREMENT_ACCESS_URL: https://${PROCUREMENT_OFFICE_IP:?Prepare office configuration}:8443
+      PROCUREMENT_ALLOWED_ORIGINS: http://127.0.0.1:8080,http://localhost:8080,https://${PROCUREMENT_OFFICE_IP}:8443,https://${PROCUREMENT_OFFICE_HOSTNAME}:8443
+
+  tls-init:
+    image: nginxinc/nginx-unprivileged:1.28-alpine
+    user: "0:0"
+    # Copy only the server certificate/key; the CA signing key is never mounted.
+    volumes:
+      - ./deploy/.office-tls/server:/source:ro
+      - procure-tls:/target
+    command: ["sh", "-ec", "cp /source/server.crt /target/server.crt; cp /source/server.key /target/server.key; chown 101:101 /target/server.crt /target/server.key; chmod 600 /target/server.key; chmod 644 /target/server.crt"]
+    read_only: true
+    network_mode: none
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    security_opt: [no-new-privileges:true]
+    restart: "no"
+
+  web:
+    environment:
+      PROCUREMENT_OFFICE_IP: ${PROCUREMENT_OFFICE_IP:?Prepare office configuration}
+      PROCUREMENT_OFFICE_HOSTNAME: ${PROCUREMENT_OFFICE_HOSTNAME:?Prepare office configuration}
+      NGINX_ENVSUBST_FILTER: ^PROCUREMENT_(DOCKER_API_KEY|OFFICE_IP|OFFICE_HOSTNAME)$$
+    volumes:
+      - ./deploy/nginx.office.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - procure-tls:/etc/nginx/tls:ro
+    ports:
+      - "${PROCUREMENT_OFFICE_IP}:8443:8443"
+    depends_on:
+      api:
+        condition: service_healthy
+      tls-init:
+        condition: service_completed_successfully
+
+volumes:
+  procure-tls:

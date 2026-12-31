@@ -1,0 +1,39 @@
+# Home ingress is enforced by deploy/lan_gate.py BEFORE Docker Desktop forwarding.
+# Docker itself must never publish these services on LAN or IPv6.
+services:
+  api:
+    environment:
+      PROCUREMENT_AUTH_REQUIRED: "1"
+      PROCUREMENT_ACCESS_URL: https://${PROCUREMENT_HOME_IP:?Prepare home configuration}:8443
+      PROCUREMENT_ALLOWED_ORIGINS: http://127.0.0.1:8080,http://localhost:8080,https://${PROCUREMENT_HOME_IP}:8443,https://${PROCUREMENT_HOME_HOSTNAME}:8443
+  tls-init:
+    image: nginxinc/nginx-unprivileged:1.28-alpine
+    user: "0:0"
+    volumes:
+      - ./deploy/.home-tls/server:/source:ro
+      - procure-home-tls:/target
+    command: ["sh", "-ec", "cp /source/server.crt /target/server.crt; cp /source/server.key /target/server.key; chown 101:101 /target/server.crt /target/server.key; chmod 600 /target/server.key; chmod 644 /target/server.crt"]
+    read_only: true
+    network_mode: none
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    security_opt: [no-new-privileges:true]
+    restart: "no"
+  web:
+    environment:
+      PROCUREMENT_HOME_IP: ${PROCUREMENT_HOME_IP:?Prepare home configuration}
+      PROCUREMENT_HOME_HOSTNAME: ${PROCUREMENT_HOME_HOSTNAME:?Prepare home configuration}
+      NGINX_ENVSUBST_FILTER: ^PROCUREMENT_(DOCKER_API_KEY|HOME_IP|HOME_HOSTNAME)$$
+    volumes:
+      - ./deploy/nginx.home.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - procure-home-tls:/etc/nginx/tls:ro
+    ports: !override
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:9443:8443"
+    depends_on:
+      api:
+        condition: service_healthy
+      tls-init:
+        condition: service_completed_successfully
+volumes:
+  procure-home-tls:

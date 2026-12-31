@@ -1,0 +1,6 @@
+{
+  "cloud": "china",
+  "tenant_id": "REPLACE_WITH_AUTHORIZED_TENANT_UUID",
+  "mailboxes": ["purchase@procure.example", "invoice@procure.example"],
+  "folder_roots": ["Inbox", "PURCHACE ORDERS", "Purchase Orders", "Invoice", "Invoices", "Quotation", "Quotations", "Conflicts"]
+}

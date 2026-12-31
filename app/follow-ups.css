@@ -1,0 +1,67 @@
+.follow { container-type: inline-size; }
+.follow-bar, .follow-switch, .follow-switch button, .follow-action, .follow-notice, .follow-confirm form {
+  display:flex; align-items:center; gap:8px;
+}
+.follow button { cursor:pointer; }
+.follow button:disabled { cursor:wait; opacity:.6; }
+.follow-bar { margin-bottom:16px; color:var(--ink-soft); font-size:13px; }
+.follow-bar > time {font-variant-numeric:tabular-nums}
+.follow-bar .shell-icon,.follow-notice .shell-icon { background:none; border:none; }
+.follow-switch { margin-right:auto; gap:16px; }
+.follow-switch button {
+  font-size:14px; font-weight:550; padding:9px 1px; border:0; background:none;
+  border-bottom:2px solid transparent;
+}
+.follow-switch button[aria-pressed=true] { border-color:var(--green); color:var(--ink); font-weight:650; }
+.follow-switch span { font-size:12px; background:#e8edf1; border-radius:5px; padding:1px 6px; }
+.follow-switch button[aria-pressed=true] span { background:#d9ede8; color:#155e51; }
+.follow-empty,.follow-list {
+  border:1px solid var(--line); border-radius:12px; background:white; margin:0;
+  list-style:none; padding:0; overflow:hidden;
+}
+.follow-empty { padding:54px 18px; text-align:center; color:var(--ink-soft); font-size:14px; }
+.follow-list li { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; padding-right:14px; }
+.follow-list li + li { border-top:1px solid var(--line); }
+.follow-list li:hover { background:#f9fbfc; }
+.follow-open {
+  text-align:left; display:grid; align-items:center; gap:16px; padding:21px 20px;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 120px 20px;
+  background:none; border:0; color:var(--ink-soft); font-size:13px; line-height:1.45;
+}
+.app-shell .follow-open:focus-visible { outline-offset:-3px; }
+.follow-open > span { display:grid; gap:4px; overflow-wrap:anywhere; }
+.follow-open strong { font-weight:620; font-size:15px; color:var(--ink); }
+.follow-open:hover .follow-line strong { text-decoration:underline; text-underline-offset:3px; }
+.follow-task { padding-left:18px; position:relative; }
+.follow-task::before { content:""; position:absolute; top:7px; width:8px; height:8px; background:#3a776f; border-radius:50%; }
+[data-reason="deadline"] .follow-task::before { background:#bb3c35; }
+[data-reason="deadline"] .follow-task strong { color:#a1352b; }
+:is([data-reason="schedule"],[data-reason="exhausted"]) .follow-task::before { background:#b66b12; }
+.follow-action {
+  background:none; padding:8px 10px; border:0; border-radius:6px; color:var(--ink-soft);
+  font-size:13px; font-weight:550;
+}
+.follow-action svg { width:16px; }
+.follow-action:hover { background:#e9eef3; color:var(--ink); }
+.follow-notice { background:#e6f1ed; color:#184f48; padding:6px 12px; font-size:13px; justify-content:space-between; border-radius:8px; }
+.follow-notice,.follow .notice {margin:0 0 14px}
+.follow-confirm { background:white; border-radius:12px; margin:auto; padding:22px; width:min(430px,92vw); color:var(--ink); }
+.follow-confirm h2 { font-size:18px; line-height:1.4; font-weight:650; }
+.follow-confirm p { font-size:14px; margin:12px 0 20px; color:var(--ink-soft); overflow-wrap:anywhere; }
+.follow-confirm form { justify-content:flex-end; flex-wrap:wrap; }
+@container (max-width:840px) {
+  .follow-open { grid-template-columns:minmax(0,1fr) minmax(0,1fr) 18px; gap:6px 14px; padding:18px 14px; }
+  .follow-date { grid-column:2; }
+  .follow-date:empty { display:none; }
+  .follow-open svg { grid-column:3; grid-row:1; }
+}
+@container (max-width:540px) {
+  .follow-bar > time { display:none; }
+  .follow-list li { grid-template-columns:minmax(0,1fr); padding:0; position:relative; }
+  .follow-open { grid-template-columns:minmax(0,1fr) 18px; gap:8px; padding:16px; }
+  .follow-list li:has(.follow-action) .follow-date {display:grid; min-height:24px; align-items:center; margin-right:78px}
+  .follow-list li:has(.follow-action) .follow-date:empty {min-height:21px}
+  .follow-line,.follow-date { padding-left:18px; grid-column:1; }
+  .follow-open svg { grid-column:2; }
+  .follow-action {position:absolute; bottom:8px; right:8px; min-height:40px}
+}

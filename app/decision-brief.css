@@ -1,0 +1,30 @@
+.buyer-brief {
+  margin: 12px 0; padding: 12px 16px; border: 1px solid var(--line);
+  border-radius: 8px; background: #fff;
+  color: var(--ink); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere;
+}
+.buyer-meta, .buyer-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; }
+.buyer-meta { justify-content: space-between; font-size: 13px; color: var(--ink-soft); }
+.buyer-meta b { color: var(--navy); }
+.buyer-top { margin-top: 6px; font-size: 16px; font-variant-numeric: tabular-nums; }
+.buyer-brief button { color: var(--navy); border: 0; padding: 0; background: transparent; text-align: left; cursor: pointer; font: inherit; font-weight: 700; }
+.buyer-brief button:hover { text-decoration: underline; }
+.buyer-top button { font-size: 18px; line-height: 1.25; }
+.buyer-brief p { margin: 6px 0; font: inherit; }
+.buyer-date { font-size: 12px; font-weight: bold; border-radius: 4px; padding: 3px 7px; }
+.buyer-green { color: #115950; background: #dcefec; }
+.buyer-yellow { color: #6f4704; background: #fff0c9; }
+.buyer-red, .buyer-critical { color: #912f1c; background: #ffede6; }
+.buyer-unknown { color: #3b5265; background: #e7edf1; }
+.buyer-warning { color: #774216; background: #fff1da; }
+.buyer-info { background: #e7eff6; }
+.buyer-brief .buyer-alert { margin: 10px 0; padding: 7px 10px; font-weight: 600; font-size: 13px; border-radius: 4px; }
+.buyer-brief summary { cursor: pointer; color: var(--navy); font-size: 13px; font-weight: 600; padding: 4px 0; }
+.buyer-brief :focus-visible { outline: 2px solid #22699c; outline-offset: 3px; }
+.buyer-brief small { display: block; margin: 3px 0; font-size: 12px; color: #4b6376; }
+.buyer-source, .buyer-reasons { margin-top: 8px; padding: 8px 0 2px; border-top: 1px solid var(--line); }
+.buyer-brief .buyer-caution { margin-top: 12px; font-size: 13px; font-weight: 600; }
+@media (max-width: 560px) {
+  .buyer-brief { padding: 12px; }
+  .buyer-top button { width: 100%; }
+}

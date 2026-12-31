@@ -1,0 +1,122 @@
+[
+  {
+    "id": "sample-tools",
+    "name": "Harbor Tools",
+    "registered": true,
+    "summary": "Stainless steel hex bolts, nuts and washers",
+    "categories": [
+      "Hardware"
+    ],
+    "location": "Demo Port",
+    "pickup": "Unknown",
+    "orderCount": 280,
+    "deliveredAmount": 0,
+    "status": "Active",
+    "specialSource": false,
+    "researchStatus": "verified",
+    "lastPurchased": "",
+    "sourceUrl": "https://example.invalid/catalog/tools",
+    "sourceLabel": "Illustrative catalog",
+    "categoryEvidence": "Fictional profile for local testing."
+  },
+  {
+    "id": "sample-bay",
+    "name": "Bay Fasteners",
+    "registered": true,
+    "summary": "Industrial fasteners and screws",
+    "categories": [
+      "Hardware"
+    ],
+    "location": "Demo Port",
+    "pickup": "Unknown",
+    "orderCount": 5,
+    "deliveredAmount": 0,
+    "status": "Active",
+    "specialSource": false,
+    "researchStatus": "verified",
+    "lastPurchased": "",
+    "sourceUrl": "https://example.invalid/catalog/bay",
+    "sourceLabel": "Illustrative catalog",
+    "categoryEvidence": "Fictional profile for local testing."
+  },
+  {
+    "id": "sample-galley",
+    "name": "Example Galley",
+    "registered": true,
+    "summary": "Commercial cookware and pans",
+    "categories": [
+      "Galley"
+    ],
+    "location": "Demo Port",
+    "pickup": "Unknown",
+    "orderCount": 4,
+    "deliveredAmount": 0,
+    "status": "Active",
+    "specialSource": false,
+    "researchStatus": "pending",
+    "lastPurchased": "",
+    "sourceUrl": "",
+    "sourceLabel": "",
+    "categoryEvidence": "Fictional profile for local testing."
+  },
+  {
+    "id": "sample-clean",
+    "name": "Blue Quay Demo",
+    "registered": true,
+    "summary": "Dust pans, deck brushes and brooms",
+    "categories": [
+      "Cleaning"
+    ],
+    "location": "Demo Port",
+    "pickup": "Unknown",
+    "orderCount": 3,
+    "deliveredAmount": 0,
+    "status": "Active",
+    "specialSource": false,
+    "researchStatus": "pending",
+    "lastPurchased": "",
+    "sourceUrl": "",
+    "sourceLabel": "",
+    "categoryEvidence": "Fictional profile for local testing."
+  },
+  {
+    "id": "sample-dock",
+    "name": "Dockside Industrial",
+    "registered": true,
+    "summary": "Hose and brass couplings",
+    "categories": [
+      "Plumbing"
+    ],
+    "location": "Demo Port",
+    "pickup": "Unknown",
+    "orderCount": 2,
+    "deliveredAmount": 0,
+    "status": "Active",
+    "specialSource": true,
+    "researchStatus": "pending",
+    "lastPurchased": "",
+    "sourceUrl": "",
+    "sourceLabel": "",
+    "categoryEvidence": "Fictional profile for local testing."
+  },
+  {
+    "id": "sample-port",
+    "name": "Port Supply",
+    "registered": false,
+    "summary": "Deck supplies and rope",
+    "categories": [
+      "Deck"
+    ],
+    "location": "Demo Port",
+    "pickup": "Unknown",
+    "orderCount": 0,
+    "deliveredAmount": 0,
+    "status": "Active",
+    "specialSource": false,
+    "researchStatus": "pending",
+    "lastPurchased": "",
+    "sourceUrl": "",
+    "sourceLabel": "",
+    "categoryEvidence": "Fictional profile for local testing."
+  }
+]

@@ -1,0 +1,80 @@
+# Preserve the API's ID; nginx-only rejections get a server-generated fallback.
+# Never derive the response or log identifier from the incoming request header.
+map $upstream_http_x_request_id $procurement_response_request_id {
+    default $upstream_http_x_request_id;
+    "" $request_id;
+}
+proxy_hide_header X-Request-ID;
+log_format procurement_request escape=json
+    '{"time":"$time_iso8601","request_id":"$procurement_response_request_id",'
+    '"method":"$request_method","path":"$uri","status":$status,'
+    '"duration_seconds":$request_time}';
+
+# Local-only setup/login endpoint; published only on the Mac's 127.0.0.1.
+server {
+    listen 8080;
+    server_name _;
+    server_tokens off;
+    client_max_body_size 128k;
+    access_log /dev/stdout procurement_request;
+    add_header X-Request-ID $procurement_response_request_id always;
+    if ($host !~ "^(localhost|127\\.0\\.0\\.1)$") { return 403; }
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy no-referrer always;
+    add_header Content-Security-Policy "frame-ancestors 'none'; object-src 'none'; base-uri 'self'" always;
+    location / {
+        proxy_pass http://api:8000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto "http";
+        proxy_set_header X-Procurement-Local "1";
+        proxy_set_header X-API-Key "${PROCUREMENT_DOCKER_API_KEY}";
+        proxy_set_header Connection "";
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 90s;
+    }
+}
+
+# Unknown Host headers cannot fall through to the authenticated LAN app.
+server {
+    listen 8443 ssl default_server;
+    server_name _;
+    ssl_certificate /etc/nginx/tls/server.crt;
+    ssl_certificate_key /etc/nginx/tls/server.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    access_log /dev/stdout procurement_request;
+    add_header X-Request-ID $procurement_response_request_id always;
+    return 403;
+}
+
+server {
+    listen 8443 ssl;
+    server_name ${PROCUREMENT_OFFICE_IP} ${PROCUREMENT_OFFICE_HOSTNAME};
+    server_tokens off;
+    client_max_body_size 128k;
+    ssl_certificate /etc/nginx/tls/server.crt;
+    ssl_certificate_key /etc/nginx/tls/server.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_tickets off;
+    access_log /dev/stdout procurement_request;
+    add_header X-Request-ID $procurement_response_request_id always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy no-referrer always;
+    add_header Content-Security-Policy "frame-ancestors 'none'; object-src 'none'; base-uri 'self'" always;
+    location / {
+        proxy_pass http://api:8000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto "https";
+        # Never accept a browser-supplied local/bootstrap flag, even Host:localhost.
+        proxy_set_header X-Procurement-Local "0";
+        proxy_set_header X-API-Key "${PROCUREMENT_DOCKER_API_KEY}";
+        proxy_set_header Connection "";
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 90s;
+    }
+}

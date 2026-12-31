@@ -1,0 +1,64 @@
+.email-sync { margin-top: 20px; font-size: 13px; color: var(--ink); }
+.email-sync button:disabled, .email-sync select:disabled { opacity: .55; cursor: not-allowed; }
+.email-sync button:focus-visible, .email-sync select:focus-visible, .email-sync summary:focus-visible { outline: 3px solid #477ea9; outline-offset: 3px; }
+.email-sync-toolbar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; color: var(--ink-soft); overflow-wrap: anywhere; }
+.email-sync-toolbar strong { color: var(--navy); }
+.email-sync-toolbar button { margin-left: auto; }
+.email-review-notes { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 12px; color: var(--ink-soft); }
+.email-permission-note { padding: 10px 12px; border-radius: 5px; background: #fff3dd; color: #785723; }
+.email-error, .email-notice { padding: 10px 12px; margin-top: 12px; line-height: 1.5; border-radius: 5px; }
+.email-error { background: #fff0e8; color: #95452f; border: 1px solid #e6c3b4; }
+.email-notice { background: var(--green-soft); color: var(--green); border: 1px solid #bddbcf; }
+.email-status-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.email-status-tabs button { padding: 8px 12px; border: 1px solid var(--line-dark); border-radius: 5px; background: #fff; cursor: pointer; font-weight: 600; }
+.email-status-tabs button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.email-status-tabs span { margin-left: 5px; font-variant-numeric: tabular-nums; }
+.email-evidence-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.email-empty { margin: 0; border: 1px solid var(--line); background: #fff; border-radius: 7px; padding: 28px 16px; color: var(--ink-soft); text-align: center; }
+.email-observation { border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; }
+.email-observation > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px; color: var(--ink-soft); overflow-wrap: anywhere; }
+.email-observation h3 { margin: 0 0 4px; font-size: 17px; line-height: 1.3; color: var(--navy); }
+.email-impa, .email-state { font-size: 12px; border-radius: 4px; padding: 3px 7px; display: inline-block; }
+.email-impa { color: var(--navy); background: var(--blue-soft); margin-left: 8px; }
+.email-state { white-space: nowrap; background: #f0eddf; color: #79662e; }
+.email-state.approved { background: var(--green-soft); color: var(--green); }
+.email-state.rejected { background: #ededed; color: #666; }
+.email-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 0 16px 14px; margin: 0; }
+.email-facts dt { color: var(--ink-soft); margin-bottom: 4px; }
+.email-facts dd { margin: 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.email-facts small { display: block; color: var(--ink-soft); font-size: 12px; margin-top: 4px; overflow-wrap: anywhere; }
+.email-source { display: grid; gap: 4px; margin: 0 16px 14px; padding: 10px 12px; background: #f6f8fb; border-radius: 4px; color: var(--ink-soft); overflow-wrap: anywhere; }
+.email-source strong { color: var(--navy); }
+.email-source blockquote { margin: 4px 0 0; padding: 4px 10px; border-left: 2px solid var(--line-dark); line-height: 1.5; white-space: pre-wrap; color: var(--ink); }
+.email-issues { margin: 0 16px 14px; padding: 10px 16px 10px 30px; background: #fff5df; color: #765623; line-height: 1.5; overflow-wrap: anywhere; }
+.email-review-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; align-items: end; gap: 12px; padding: 14px 16px; border-top: 1px solid var(--line); }
+.email-review-form > label { min-width: 0; }
+.email-review-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.email-run-history, .mail-preview { margin-top: 12px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 6px; background: #fff; line-height: 1.5; overflow-wrap: anywhere; }
+.email-run-history summary, .mail-preview summary { color: var(--navy); cursor: pointer; font-weight: 600; }
+.email-run-history p, .mail-preview p { color: var(--ink-soft); margin: 8px 0; }
+.email-run-scroll { overflow-x: auto; margin-top: 12px; }
+.email-run-history table { width: 100%; border-collapse: collapse; text-align: left; }
+.email-run-history th, .email-run-history td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.email-source-issues article { display: grid; gap: 6px; padding: 12px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.email-source-issues article > span { color: var(--ink-soft); }
+.email-source-issues ul { padding-left: 20px; margin: 0; color: #765623; }
+@media (max-width: 1120px) {
+  .email-review-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .email-review-actions { grid-column: 1 / -1; }
+}
+@media (max-width: 680px) {
+  .email-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .email-review-form { grid-template-columns: 1fr; }
+  .email-sync-toolbar button { margin-left: 0; }
+  .email-observation > header { flex-wrap: wrap; }
+  .email-status-tabs button { flex: 1 0 auto; padding: 8px; }
+  .email-sync .pagination { gap: 8px; flex-wrap: wrap; }
+}
+.mail-preview .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.mail-preview textarea { width: 100%; padding: 12px; border: 1px solid #93a9b0; border-radius: 6px; font: inherit; resize: vertical; margin-bottom: 8px; }
+.mail-preview article { border-top: 1px solid var(--line); padding: 14px 0; }
+.mail-preview article p { margin: 4px 0; }
+.mail-preview article summary, .mail-preview blockquote { font-size: 13px; }
+.mail-preview blockquote { margin: 8px 0; white-space: pre-wrap; }
+.mail-preview .mail-review-flag, .mail-preview [role="alert"] { color: #934822; }

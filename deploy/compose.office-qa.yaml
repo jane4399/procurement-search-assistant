@@ -1,0 +1,12 @@
+# ONLY use with --project-name procurement-office-qa; it gets separate volumes.
+# Never apply this overlay to the real project: synthetic accounts are used by QA.
+services:
+  api:
+    environment:
+      PLANNING_SOURCE_URL: ""
+      PROCUREMENT_ACCESS_URL: https://${PROCUREMENT_OFFICE_IP}:18443
+      PROCUREMENT_ALLOWED_ORIGINS: http://127.0.0.1:18084,https://${PROCUREMENT_OFFICE_IP}:18443
+  web:
+    ports: !override
+      - "127.0.0.1:18084:8080"
+      - "127.0.0.1:18443:8443"

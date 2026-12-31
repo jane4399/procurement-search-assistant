@@ -1,0 +1,46 @@
+# These templates are included in nginx's http context. Preserve the API's ID
+# for end-to-end correlation; requests rejected by nginx get its own random ID.
+# Never use the browser's X-Request-ID as a trusted response/log identifier.
+map $upstream_http_x_request_id $procurement_response_request_id {
+    default $upstream_http_x_request_id;
+    "" $request_id;
+}
+proxy_hide_header X-Request-ID;
+log_format procurement_request escape=json
+    '{"time":"$time_iso8601","request_id":"$procurement_response_request_id",'
+    '"method":"$request_method","path":"$uri","status":$status,'
+    '"duration_seconds":$request_time}';
+
+server {
+    listen 8080;
+    server_name _;
+    server_tokens off;
+    client_max_body_size 128k;
+    # Override the image's combined access log; omit query strings and headers.
+    access_log /dev/stdout procurement_request;
+    add_header X-Request-ID $procurement_response_request_id always;
+    # Local-only deployment: reject arbitrary Host values / DNS rebinding.
+    if ($host !~ "^(localhost|127\\.0\\.0\\.1)$") { return 403; }
+
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy same-origin always;
+    add_header Content-Security-Policy "frame-ancestors 'none'; object-src 'none'; base-uri 'self'" always;
+
+    location / {
+        proxy_pass http://api:8000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        # This server's host port is loopback-only. LAN ingress must set 0.
+        proxy_set_header X-Procurement-Local "1";
+        # Replace any client-supplied key with the private server-side key.
+        # This secret is never embedded in HTML, JavaScript, or an API response.
+        proxy_set_header X-API-Key "${PROCUREMENT_DOCKER_API_KEY}";
+        proxy_set_header Connection "";
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 90s;
+        proxy_send_timeout 30s;
+    }
+}

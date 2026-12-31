@@ -1,0 +1,40 @@
+name: Procurement checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.401'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - run: python -m pip install --only-binary=rapidfuzz -r backend/requirements.txt
+      - run: PYTHONPATH=backend python -m pytest backend/tests -q
+      - run: python -m unittest discover -s deploy -p 'test_*.py'
+      - name: .NET worker unit and subprocess tests
+        env:
+          DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+          DOTNET_GENERATE_ASPNET_CERTIFICATE: 'false'
+        run: |
+          dotnet restore services/MailIngestion.Worker.Tests/MailIngestion.Worker.Tests.csproj --locked-mode
+          MAIL_WORKER_TEST_PYTHON="$(command -v python)" dotnet test services/MailIngestion.Worker.Tests/MailIngestion.Worker.Tests.csproj -c Release --no-restore
+      - name: Synthetic C# to Python to SQLite integration
+        run: PYTHONPATH=backend python -m pytest services/tests -q
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec tsc --noEmit
+      - run: pnpm exec eslint app/page.tsx app/decision-brief.tsx app/email-sync.tsx app/use-vendor-search.ts app/sourcing-assistant.tsx app/vessel-schedule.tsx app/item-tracking.tsx client/main.tsx vite.client.config.ts scripts/dev.mjs
+      - run: pnpm test
+      - run: pnpm build
+      # Synthetic tests only; no company workbook connection.
